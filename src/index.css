@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CONFIGURATION TAILWIND V4 (@theme)
+   ============================================================ */
+@theme {
+
+  /* --- MAPPING DES COULEURS POUR LES UTILITAIRES (bg-..., text-..., border-...) --- */
+  --color-border: var(--color-border);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+
+
+  --color-primary-50: #F0F4F8;
+  --color-primary-200: #A8C5DA;
+  --color-primary-500: #1B8FCE;
+  --color-primary-700: #0F4C75;
+  --color-primary-800: #0D4168;
+  --color-primary-900: #0B2D4E;
+
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.05);
+
+  --animate-slide-in: slide-in 0.3s ease-out forwards;
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ============================================================
+   DESIGN SYSTEM — ERP Hospitalier
+   ============================================================ */
+
+@layer base {
+  :root {
+    --color-primary: #0F4C75;
+    --color-secondary: #1B8FCE;
+    --color-accent: #00C896;
+    --color-bg: #F0F4F8;
+    --color-surface: #FFFFFF;
+    --color-border: #DDE4EE;
+    --color-sidebar-bg: #0B2D4E;
+    --color-sidebar-text: #A8C5DA;
+    --color-sidebar-active: #1B8FCE;
+    --color-danger: #E53E3E;
+    --color-success: #38A169;
+    --color-warning: #D69E2E;
+    --color-text-primary: #0D1B2A;
+    --color-text-secondary: #4A6785;
+    --color-text-muted: #8099B4;
+  }
+
+  .dark {
+    --color-bg: #0A1628;
+    --color-surface: #0F2040;
+    --color-border: #1A3560;
+    --color-sidebar-bg: #060F1A;
+    --color-sidebar-text: #7AA0C0;
+    --color-text-primary: #E8F1F8;
+    --color-text-secondary: #8099B4;
+    --color-text-muted: #4A6785;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    @apply antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: rgba(15, 76, 117, 0.25);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 76, 117, 0.45);
+  }
+}
+
+/* ============================================================
+   COMPOSANTS RÉUTILISABLES
+   ============================================================ */
+
+@layer components {
+
+  /* ── Carte & Composants dérivés ── */
+  .card,
+  .kpi-card,
+  .modal-content {
+    @apply rounded-2xl shadow-card p-6 transition-all duration-200;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .card:hover,
+  .kpi-card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background-color: var(--color-sidebar-bg);
+    @apply fixed left-0 top-0 h-screen w-64 z-40 flex flex-col shadow-sidebar;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 mx-2 rounded-xl text-sm font-medium transition-all duration-150;
+    color: var(--color-sidebar-text);
+  }
+
+  .sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+
+  .sidebar-link.active {
+    background: linear-gradient(135deg, #1B8FCE 0%, #00C896 100%);
+    @apply text-white shadow-lg;
+  }
+
+  /* ── Boutons & Variantes ── */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply text-white focus:ring-primary-500;
+    background: linear-gradient(135deg, #0F4C75 0%, #1B8FCE 100%);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply shadow-lg -translate-y-px;
+    background: linear-gradient(135deg, #0D4168 0%, #1472A8 100%);
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-500 border border-primary-200 hover:bg-primary-50 focus:ring-primary-500;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-primary-900 text-primary-200 border-primary-700 hover:bg-primary-800;
+  }
+
+  .btn-danger {
+    @apply text-white bg-danger hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-success {
+    @apply text-white focus:ring-green-500;
+    background-color: var(--color-success);
+  }
+
+  .btn-success:hover:not(:disabled) {
+    @apply shadow-lg -translate-y-px;
+    background-color: #2F8A5B;
+  }
+
+  .btn-ghost {
+    @apply text-gray-500 hover:bg-gray-100 focus:ring-gray-300;
+  }
+
+  .dark .btn-ghost {
+    @apply text-gray-400 hover:bg-gray-800 focus:ring-gray-700;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* ── Badges de statut & Variantes ── */
+  .badge,
+  .badge-scheduled,
+  .badge-completed,
+  .badge-cancelled,
+  .badge-available,
+  .badge-booked,
+  .badge-canceled {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full;
+  }
+
+  .badge-scheduled {
+    @apply bg-blue-100 text-blue-700;
+  }
+
+  .dark .badge-scheduled {
+    @apply bg-blue-900/40 text-blue-300;
+  }
+
+  .badge-completed {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .dark .badge-completed {
+    @apply bg-green-900/40 text-green-300;
+  }
+
+  .badge-cancelled {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .dark .badge-cancelled {
+    @apply bg-red-900/40 text-red-300;
+  }
+
+  .badge-available {
+    @apply bg-emerald-100 text-emerald-700;
+  }
+
+  .dark .badge-available {
+    @apply bg-emerald-900/40 text-emerald-300;
+  }
+
+  .badge-booked {
+    @apply bg-blue-100 text-blue-700;
+  }
+
+  .badge-canceled {
+    @apply bg-gray-100 text-gray-600;
+  }
+
+  .dark .badge-canceled {
+    @apply bg-gray-800 text-gray-400;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-4 py-2.5 text-sm rounded-xl border outline-none transition-all duration-150;
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+  }
+
+  .input:focus {
+    @apply ring-2 ring-secondary border-secondary;
+  }
+
+  .input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .input-error {
+    @apply border-danger ring-2 ring-red-200;
+  }
+
+  select.input {
+    color-scheme: light;
+  }
+
+  .dark select.input {
+    color-scheme: dark;
+  }
+
+  /* ── Label de formulaire ── */
+  .form-label {
+    @apply block text-xs font-semibold mb-1.5 uppercase tracking-wide;
+    color: var(--color-text-secondary);
+  }
+
+  /* ── Table ── */
+  .table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+
+  .table {
+    @apply w-full text-sm;
+  }
+
+  .table thead tr {
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+    color: var(--color-text-secondary);
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    @apply transition-colors duration-100;
+  }
+
+  .table tbody tr:hover {
+    background-color: rgba(15, 76, 117, 0.04);
+  }
+
+  .dark .table tbody tr:hover {
+    background-color: rgba(27, 143, 206, 0.08);
+  }
+
+  .table td {
+    @apply px-4 py-3.5;
+    color: var(--color-text-primary);
+  }
+
+  /* ── KPI Card (Hérite de .card via le groupe en haut) ── */
+  .kpi-card {
+    @apply flex flex-col gap-3;
+  }
+
+  .kpi-card .kpi-icon {
+    @apply w-12 h-12 rounded-2xl flex items-center justify-center;
+  }
+
+  .kpi-card .kpi-value {
+    @apply text-3xl font-bold;
+    color: var(--color-text-primary);
+  }
+
+  .kpi-card .kpi-label {
+    @apply text-sm font-medium;
+    color: var(--color-text-secondary);
+  }
+
+  .kpi-card .kpi-change {
+    @apply text-xs font-semibold;
+  }
+
+  /* ── Modal overlay (Hérite de .card via le groupe en haut) ── */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    @apply w-full max-w-lg max-h-[90vh] overflow-y-auto;
+    @apply animate-slide-in;
+  }
+
+  /* ── Skeleton ── */
+  .skeleton {
+    @apply rounded-xl animate-pulse;
+    background: linear-gradient(90deg, var(--color-border) 25%, rgba(220, 228, 238, 0.5) 50%, var(--color-border) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* ── Empty state ── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 gap-4 text-center;
+  }
+
+  .empty-state svg {
+    @apply w-16 h-16 opacity-30;
+    color: var(--color-text-muted);
+  }
+
+  .empty-state h3 {
+    @apply text-lg font-semibold;
+    color: var(--color-text-secondary);
+  }
+
+  .empty-state p {
+    @apply text-sm;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Layout Elements ── */
+  .top-header {
+    @apply fixed top-0 right-0 z-30 flex items-center gap-3 px-6 h-16 border-b transition-all duration-200;
+    left: 16rem;
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  .page-content {
+    background-color: var(--color-bg);
+  }
+
+  .page-inner {
+    @apply p-6 max-w-screen-2xl mx-auto;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold mb-1;
+    color: var(--color-text-primary);
+  }
+
+  .page-subtitle {
+    @apply text-sm mb-2;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Utilities spécifiques ── */
+  .gradient-text {
+    @apply font-extrabold;
+    background: linear-gradient(135deg, #0F4C75 0%, #1B8FCE 50%, #00C896 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .notif-dot {
+    @apply absolute -top-1 -right-1 w-4 h-4 rounded-full text-white text-[9px] font-bold flex items-center justify-center;
+    background-color: var(--color-danger);
+  }
+
+  .search-bar {
+    @apply flex items-center gap-2 px-3 py-2 rounded-xl text-sm;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .search-bar input {
+    @apply bg-transparent outline-none w-full text-sm;
+    color: var(--color-text-primary);
+  }
+
+  .search-bar input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs font-medium text-white rounded-lg shadow-lg pointer-events-none;
+    background-color: #0D1B2A;
+  }
+}
+
+/* ============================================================
+   UTILITAIRES GLOBAUX
+   ============================================================ */
+
+@layer utilities {
+  .text-primary-color {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary-color {
+    color: var(--color-text-secondary);
+  }
+
+  .text-muted-color {
+    color: var(--color-text-muted);
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-page {
+    background-color: var(--color-bg);
+  }
+
+  .border-theme {
+    border-color: var(--color-border);
+  }
+
+  .transition-base {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .font-file-number {
+    @apply font-mono text-xs tracking-wider px-2 py-0.5 rounded-md;
+    background-color: rgba(15, 76, 117, 0.1);
+    color: var(--color-primary);
+  }
+
+  .dark .font-file-number {
+    background-color: rgba(27, 143, 206, 0.15);
+    color: #4AAEDD;
+  }
+}

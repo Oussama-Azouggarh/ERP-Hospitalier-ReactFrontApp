@@ -1,0 +1,46 @@
+Front-end - ERP hospitalier modulaire
+Technologies utilisées : React - TypeScript - Tailwind CSS - Axios - React Router - Vite - Context API - Keycloak (OAuth2)
+
+Bullets points front-end (version longue)
+
+- Conçu une interface front-end modulaire sous React et TypeScript, facilitant l'evolution rapide des ecrans metiers sans compromettre la maintenabilite.
+- Structure l'application en composants reutilisables, reduisant la duplication de code et accelerant les cycles de livraison fonctionnelle.
+- Orchestré des parcours utilisateurs complets (authentification, navigation, gestion des modules), fluidifiant l'experience des equipes soignantes et administratives.
+- Implémenté une gestion d'etat claire et previsible, renforcant la fiabilite de l'interface sur les scenarios metiers critiques.
+- Intégré les APIs REST des microservices back-end avec une couche de services front dediee, assurant une communication robuste et facilement evolutive.
+- Sécurisé l'experience utilisateur cote client via l'integration Keycloak (OAuth2/JWT), garantissant un acces controle selon les roles.
+- Appliqué une gestion fine des droits d'acces dans l'UI, evitant l'exposition de fonctionnalites non autorisees et reduisant les risques operationnels.
+- Optimisé les performances perçues (chargement initial, rendu des vues, transitions), ameliorant la reactivite sur des postes de travail heterogenes.
+- Standardisé les patterns d'ecrans (liste, fiche, formulaire, actions), simplifiant la prise en main de l'outil par les utilisateurs non techniques.
+- Conçu des formulaires metiers robustes avec validation explicite, limitant les erreurs de saisie et augmentant la qualite des donnees.
+- Amélioré la lisibilité des parcours critiques (admission, consultation, suivi), reduisant le temps necessaire pour executer les operations quotidiennes.
+- Mis en place une navigation claire et coherente entre modules, diminuant la charge cognitive et les erreurs de manipulation.
+- Renforcé la resilience de l'interface avec une gestion propre des etats de chargement, d'erreur et de repli, pour une utilisation continue en contexte sensible.
+- Uniformisé le design system (styles, composants, comportements), offrant une experience visuelle professionnelle et coherente sur l'ensemble de l'application.
+- Implémenté des mecanismes de feedback utilisateur (notifications, confirmations, messages d'etat), rendant les actions plus explicites et rassurantes.
+- Fiabilisé les appels reseau via centralisation des requetes et traitement des erreurs, diminuant les incidents visibles par les utilisateurs finaux.
+- Préparé le front-end pour la scalabilite fonctionnelle (ajout de nouveaux modules sans refonte globale), soutenant la croissance progressive du produit.
+- Collaboré efficacement avec le back-end pour aligner contrats API et besoins UI, reduisant les aller-retours et accelerant la mise en production.
+- Accéléré l'onboarding technique via une base front-end lisible et structuree, facilitant la reprise et l'evolution du projet.
+- Professionnalisé la qualite percue de l'application en alignant ergonomie, stabilite et coherence, renforcant la confiance des parties prenantes.
+
+Variantes orientees impact business / RH
+
+- Amélioré l'efficacite operationnelle des utilisateurs grace a une interface intuitive et orientee parcours metier.
+- Réduit le risque d'erreur humaine avec des formulaires guides, des validations explicites et des retours utilisateur immediats.
+- Renforcé l'adoption produit en proposant une experience simple, coherente et accessible a des profils non techniques.
+- Accéléré le time-to-market des evolutions front-end en capitalisant sur des composants reutilisables et standardises.
+- Sécurisé l'acces aux fonctionnalites sensibles cote interface en appliquant strictement les regles de role metier.
+- Fiabilisé l'exploitation quotidienne avec une UI stable, reactive et resiliente aux erreurs reseau.
+
+Top 3 bullets recommandes (pret a coller dans le CV)
+
+- Conçu une interface front-end modulaire en React/TypeScript, permettant d'ajouter rapidement de nouveaux modules metiers tout en garantissant maintenabilite et scalabilite.
+- Sécurisé l'experience utilisateur via Keycloak (OAuth2/JWT) et un controle d'acces par roles dans l'UI, assurant la protection des fonctionnalites et donnees sensibles.
+- Optimisé les parcours utilisateurs et la robustesse de l'interface (gestion des etats, erreurs, validations), reduisant les erreurs de saisie et ameliorant l'efficacite operationnelle.
+
+Alternative Top 3 (plus orientee produit)
+
+- Structure l'application en composants React reutilisables, accelerant la livraison des fonctionnalites et reduisant la dette technique.
+- Intégré proprement les APIs microservices via une couche front dediee, garantissant fiabilite, lisibilite et evolution continue du produit.
+- Uniformisé l'experience utilisateur (navigation, formulaires, feedback), renforcant l'adoption par les equipes metiers et la qualite percue de la solution.
